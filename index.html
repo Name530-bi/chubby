@@ -123,6 +123,7 @@ input[type=checkbox]{accent-color:var(--or);width:22px;height:22px}input[type=ra
     </section>
     <section id="t-snd" hidden>
       <div class="sw"><span>เปิดเสียงเอฟเฟกต์</span><input type="checkbox" id="fSnd"></div>
+      <div class="sw"><span>เพลงคลอพื้นหลังระหว่างรอสุ่ม</span><input type="checkbox" id="fAmb"></div>
       <div class="f" style="margin-top:14px"><label>ระดับความดัง <span id="oVol"></span></label><input type="range" id="fVol" min="0" max="100" step="5"></div>
     </section>
     <section id="t-disp" hidden>
@@ -159,7 +160,7 @@ input[type=checkbox]{accent-color:var(--or);width:22px;height:22px}input[type=ra
 var $=function(id){return document.getElementById(id)};
 
 /* ========== 1. Settings + Store ========== */
-var DEF={digits:6,lo:0,hi:999999,total:0,speed:1,dur:5,anim:'smooth',snd:true,vol:60,size:'m',bg:true,hist:true,stat:true,
+var DEF={digits:6,lo:0,hi:999999,total:0,speed:1,dur:5,anim:'smooth',snd:true,amb:true,vol:60,size:'m',bg:true,hist:true,stat:true,
   locks:[{on:false,v:''},{on:false,v:''},{on:false,v:''}],pin:'300848'};
 var Store={
   get:function(k,f){try{var v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}},
@@ -185,7 +186,7 @@ var Snd={ctx:null,master:null,last:0,
     var c=this.ctx,o=c.createOscillator(),g=c.createGain();
     o.type=type;o.frequency.setValueAtTime(f0,t);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t+dur);
     g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-    o.connect(g);g.connect(direct?c.destination:this.master);o.start(t);o.stop(t+dur+.03);
+    o.connect(g);g.connect(direct===true?c.destination:(direct||this.master));o.start(t);o.stop(t+dur+.03);
   },
   start:function(){if(!this.ok())return;var t=this.ctx.currentTime;this.osc('sawtooth',160,640,t,.3,.22);this.osc('square',80,50,t,.12,.2)},
   NOTES:[523.25,587.33,659.25,783.99,880,1046.5,1174.66,1318.51], // C D E G A C D E ไล่โน้ตซ้าย→ขวา
@@ -195,6 +196,39 @@ var Snd={ctx:null,master:null,last:0,
     this.osc('triangle',this.NOTES[i%8],null,t,.05,.1+.14*v)},
   ding:function(){if(!this.ok())return;var t=this.ctx.currentTime,s=this;
     [[1046.5,.5],[2093,.22],[3136,.1]].forEach(function(a){s.osc('sine',a[0],null,t,1.6,a[1])})},
+  CH:{C:[130.81,[261.63,329.63,392,493.88]],A:[110,[220,261.63,329.63,392]],F:[87.31,[174.61,220,261.63,329.63]],G:[98,[196,246.94,293.66,440]],E:[82.41,[164.81,196,246.94,293.66]],D:[73.42,[146.83,174.61,220,261.63]]}, // [เบส, โน้ตคอร์ด] Cmaj7 Am7 Fmaj7 G(add9) Em7 Dm7
+  PROG:'CAFGCEFGAEFCDGEA'.split(''), // 16 คอร์ด × 4 วินาที ≈ 1 นาทีกว่าต่อรอบ และท่วงทำนองสุ่มทุกรอบ // Cmaj7 → Am7 → Fmaj7 → G(add9)
+  ambOn:false,ambT:null,ambTimer:null,step:0,ag:null,
+  pad:function(fs,t,dur,peak){var c=this.ctx,s=this;fs.forEach(function(f){
+    var o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;o.detune.value=(Math.random()-.5)*8;
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+1.2);g.gain.setValueAtTime(peak,t+dur-.3);g.gain.exponentialRampToValueAtTime(.0001,t+dur+1);
+    o.connect(g);g.connect(s.ag);o.start(t);o.stop(t+dur+1.1)})},
+  ambStart:function(){ // เพลงคลอเบา ๆ ระหว่างรอกดสุ่ม
+    if(!this.ok()||this.ambOn)return;var c=this.ctx;
+    if(!this.ag){this.ag=c.createGain();this.ag.connect(this.master)}
+    var g=this.ag.gain;g.cancelScheduledValues(c.currentTime);g.setValueAtTime(g.value,c.currentTime);g.linearRampToValueAtTime(1,c.currentTime+1.5);
+    this.ambOn=true;this.ambLoop()},
+  bar:function(t){ // ประกอบ 1 คอร์ด: แพด + เบส + อาร์เปจจิโอ + ท่วงทำนองสุ่ม (ท่อนแรกเบา ท่อนหลังสดใสขึ้น)
+    var s=this,i=this.step++%16,c=this.CH[this.PROG[i]],v=c[1],B=i>=8,pat=B?[0,2,1,3,2,3,1,2]:[0,1,2,3,2,1,2,1],P=[1046.5,1174.66,1318.51,1567.98,1760];
+    this.pad(v,t,4,.03);this.osc('sine',c[0],null,t,4.2,.07,this.ag);
+    pat.forEach(function(k,j){if(Math.random()<.8)s.osc('triangle',v[k]*2,null,t+j*.5,1.1,.03,s.ag)});
+    if(B||i%2)s.osc('sine',P[Math.floor(Math.random()*5)],null,t+1+Math.floor(Math.random()*3)*.5,1.6,.04,s.ag);
+    if(Math.random()<.5)s.osc('sine',P[Math.floor(Math.random()*5)],null,t+3,1.4,.035,s.ag)},
+  ambLoop:function(){
+    if(!this.ambOn)return;var s=this,t=this.ctx.currentTime+.05,P=[1046.5,1174.66,1318.51,1567.98];
+    this.bar(t);
+    
+    this.ambT=setTimeout(function(){s.ambLoop()},4000)},
+  ambStop:function(){
+    clearTimeout(this.ambT);clearTimeout(this.ambTimer);this.ambTimer=null;if(!this.ambOn)return;this.ambOn=false;
+    var c=this.ctx,g=this.ag.gain;g.cancelScheduledValues(c.currentTime);g.setValueAtTime(g.value,c.currentTime);g.linearRampToValueAtTime(0,c.currentTime+.4)},
+  sync:function(){if(!this.ctx)return;var want=S.snd&&S.amb&&S.vol>0&&!busy;if(want&&!this.ambTimer)this.ambStart();else if(!want)this.ambStop()},
+  idle:function(ms){var s=this;clearTimeout(this.ambTimer);this.ambTimer=setTimeout(function(){s.ambTimer=null;s.sync()},ms)},
+  celebrate:function(){ // ฟันเฟร์ + คอร์ดเฉลิมฉลอง + ประกายระยิบ
+    if(!this.ok())return;var s=this,t=this.ctx.currentTime+.3,N=this.NOTES;
+    [0,2,3,5].forEach(function(k,j){s.osc('triangle',N[k],null,t+j*.14,.5,.22)});
+    [0,2,3,5].forEach(function(k){s.osc('sine',N[k],null,t+.6,2.2,.16)});
+    },
   preview:function(level){this.init();if(this.ctx&&level>0)this.osc('triangle',1200,null,this.ctx.currentTime,.06,.3*Math.pow(level/100,1.5),true)}
 };
 
@@ -252,7 +286,7 @@ function finished(){return S.total>0&&ST.count>=S.total}
 function spin(){
   if(busy||finished())return;
   var v=Num.next();if(v===null){refresh();return}
-  busy=true;unpulse();refresh();Snd.init();Snd.start();
+  busy=true;unpulse();refresh();Snd.init();Snd.ambStop();Snd.start();
   var N=S.digits,digs=pad(v).split('').map(Number),ease=EASE[S.anim]||EASE.smooth,t0=performance.now();
   var plans=digs.map(function(d,i){
     var dur=S.dur*(N>1?.55+.45*i/(N-1):1),from=Reels.pos[i]%10,base=(d-from+10)%10,revs=Math.max(2,Math.round(S.speed*dur*.9));
@@ -273,7 +307,7 @@ function spin(){
 function finish(v){
   ST.count++;if(ST.used.indexOf(v)<0)ST.used.push(v);
   ST.hist.push({r:ST.count,v:v,d:S.digits});if(ST.hist.length>500)ST.hist.shift();
-  Store.set('slot.state',ST);busy=false;Snd.ding();pulse();refresh();
+  Store.set('slot.state',ST);busy=false;Snd.ding();Snd.celebrate();Snd.idle(5500);pulse();refresh();
 }
 
 /* ========== 6. UI refresh ========== */
@@ -316,7 +350,7 @@ function fill(){
   $('fDig').value=S.digits;$('fLo').value=S.lo;$('fHi').value=S.hi;$('fTot').value=S.total;
   $('fSpd').value=S.speed;$('oSpd').textContent=(+S.speed).toFixed(1)+'×';
   $('fDur').value=S.dur;$('oDur').textContent=S.dur+' วินาที';$('fAni').value=S.anim;
-  $('fSnd').checked=S.snd;$('fVol').value=S.vol;$('oVol').textContent=S.vol+'%';
+  $('fSnd').checked=S.snd;$('fAmb').checked=S.amb;$('fVol').value=S.vol;$('oVol').textContent=S.vol+'%';
   $('fSize').value=S.size;$('fBg').checked=S.bg;$('fHist').checked=S.hist;$('fStat').checked=S.stat;
   S.locks.forEach(function(L,i){$('o'+i).checked=L.on;$('k'+i).value=L.v});
   $('nPin').value='';$('err').innerHTML='';
@@ -347,9 +381,9 @@ function save(){
   if(e.length){$('err').innerHTML=e.join('<br>');return}
   var rebuild=d!==S.digits;
   Object.assign(S,{digits:d,lo:lo,hi:hi,total:tot,speed:+$('fSpd').value,dur:+$('fDur').value,anim:$('fAni').value,
-    snd:$('fSnd').checked,vol:+$('fVol').value,size:$('fSize').value,bg:$('fBg').checked,hist:$('fHist').checked,stat:$('fStat').checked,locks:locks});
+    snd:$('fSnd').checked,amb:$('fAmb').checked,vol:+$('fVol').value,size:$('fSize').value,bg:$('fBg').checked,hist:$('fHist').checked,stat:$('fStat').checked,locks:locks});
   if(np)S.pin=np;
-  Store.set('slot.settings',S);Snd.apply();
+  Store.set('slot.settings',S);Snd.apply();Snd.sync();
   if(rebuild){Reels.build();showLast()}
   closeSettings();refresh();
 }
@@ -358,7 +392,7 @@ function bind(){
   $('ov').onclick=function(ev){if(ev.target===$('ov'))closeSettings()};
   document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!$('ov').hidden)closeSettings()});
   $('tabs').onclick=function(ev){var t=ev.target.dataset&&ev.target.dataset.t;if(t)tab(t)};
-  $('snd').onclick=function(){S.snd=!S.snd;Store.set('slot.settings',S);if(S.snd){Snd.init();Snd.preview(S.vol)}Snd.apply();refresh()};
+  $('snd').onclick=function(){S.snd=!S.snd;Store.set('slot.settings',S);if(S.snd){Snd.init();Snd.preview(S.vol)}Snd.apply();Snd.sync();refresh()};
   $('fSpd').oninput=function(){$('oSpd').textContent=(+this.value).toFixed(1)+'×'};
   $('fDur').oninput=function(){$('oDur').textContent=this.value+' วินาที'};
   $('fVol').oninput=function(){$('oVol').textContent=this.value+'%';Snd.preview(+this.value)};
@@ -371,6 +405,7 @@ function bind(){
     rb.textContent='ล้างแล้ว ✓';setTimeout(function(){rb.textContent=txt},1500);refresh();
   };
   window.addEventListener('resize',drawBg);
+  document.addEventListener('pointerdown',function f(){document.removeEventListener('pointerdown',f);Snd.init();Snd.sync()}); // ปลดล็อกเสียงในการแตะครั้งแรก
 }
 
 /* ========== 8. Init: เข้าหน้าสุ่มทันที ========== */
