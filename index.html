@@ -3,129 +3,378 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>IT × DGT Reunion 2026 – สุ่มเลข 6 หลัก</title>
+<title>IT × DGT Reunion 2026 – สุ่มเลข</title>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#1b2150;--navy2:#22307a;--or:#ff6a00;--yl:#ffd23f;--pe:#ffb27a;--gd:#c8962e;--tx:#fff;
+:root{--navy:#1b2150;--navy2:#22307a;--or:#ff6a00;--yl:#ffd23f;--pe:#ffb27a;--gd:#c8962e;--sc:1;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:'Prompt',system-ui,sans-serif;color:var(--tx);
-background:radial-gradient(circle at 20% 10%,var(--navy2),transparent 55%),radial-gradient(circle at 90% 90%,#2a3a8f,transparent 50%),var(--navy);
-display:flex;flex-direction:column;align-items:center;padding:28px 16px 40px;overflow-x:hidden}
-.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}.bg span{position:absolute;text-align:center;font-weight:800;color:rgba(70,105,225,.22)}.title,.machine,.hist{position:relative;z-index:1}.note{margin-top:14px;font-size:13px;opacity:.85;text-align:center;position:relative;z-index:1;min-height:18px}.title{text-align:center}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;font-family:'Prompt',system-ui,sans-serif;color:#fff;overflow-x:hidden;
+background:radial-gradient(circle at 20% 10%,var(--navy2),transparent 55%),radial-gradient(circle at 90% 90%,#2a3a8f,transparent 50%),var(--navy)}
+button{font-family:inherit;cursor:pointer;border:0;color:inherit}
+/* background digits */
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.bg span{position:absolute;text-align:center;font-weight:800;color:rgba(70,105,225,.22)}
+/* top bar */
+.bar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;z-index:20;display:flex;gap:8px}
+.ib{width:46px;height:46px;border-radius:50%;font-size:20px;background:rgba(255,255,255,.12);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.25)}
+.ib:disabled{opacity:.4;cursor:default}
+main{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;padding:62px 16px 40px}
+.title{text-align:center}
 .tag{font-size:12px;letter-spacing:.12em;color:var(--yl);font-weight:600}
-h1{margin:6px 0 4px;font-size:clamp(26px,7vw,44px);font-weight:800;letter-spacing:.02em}
+h1{margin:6px 0 4px;font-size:clamp(26px,7vw,44px);font-weight:800}
 .sub{font-size:clamp(12px,3.2vw,15px);opacity:.9;line-height:1.5}
-.pill{display:inline-block;margin:16px 0 22px;background:var(--or);color:#fff;border-radius:999px;padding:8px 16px;font-size:clamp(11px,3vw,14px);font-weight:600;line-height:1.5;text-align:center}
-.machine{width:100%;max-width:640px;background:rgba(10,14,50,.55);border:2px solid var(--gd);border-radius:24px;padding:22px 12px 18px;box-shadow:0 0 40px rgba(255,106,0,.25),inset 0 0 30px rgba(0,0,0,.35)}
-.reels{display:flex;justify-content:center;gap:clamp(4px,1.5vw,10px);font-size:clamp(46px,14.5vw,96px)}
+.pill{display:inline-block;margin:14px 0 22px;background:var(--or);border-radius:999px;padding:8px 18px;font-size:clamp(12px,3vw,14px);font-weight:600}
+/* machine */
+.machine{width:100%;max-width:680px;background:rgba(10,14,50,.6);backdrop-filter:blur(6px);border:2px solid var(--gd);border-radius:26px;padding:24px 12px 22px;box-shadow:0 0 44px rgba(255,106,0,.25),inset 0 0 30px rgba(0,0,0,.35)}
+.rank{text-align:center;font-weight:600;color:var(--yl);letter-spacing:.08em;font-size:14px;margin-bottom:10px;min-height:21px}
+.reels{display:flex;justify-content:center;gap:.08em;font-size:calc(min(96px,100vw/var(--n),560px/var(--n))*var(--sc))}
 .win{height:1.2em;width:.78em;overflow:hidden;border-radius:.14em;background:linear-gradient(#0d1235,#1a2268 50%,#0d1235);border:2px solid rgba(255,255,255,.18);position:relative}
 .win::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.55),transparent 28%,transparent 72%,rgba(0,0,0,.55));pointer-events:none}
 .strip{will-change:transform}
 .strip div{height:1.2em;line-height:1.2em;text-align:center;font-weight:800}
-.r0 .strip{color:var(--or)}.r1 .strip{color:var(--yl)}.r2 .strip{color:var(--pe)}
-.r3 .strip{color:var(--or)}.r4 .strip{color:var(--yl)}.r5 .strip{color:var(--gd)}
-.adm{display:none;position:fixed;inset:0;background:rgba(27,33,80,.55);z-index:50;align-items:center;justify-content:center;padding:16px}.adm.on{display:flex}.admbox{background:var(--navy);border:2px solid var(--gd);border-radius:20px;padding:20px;width:100%;max-width:420px;text-align:center}.admbox b{display:block;margin-bottom:14px;color:var(--yl)}.admbox .range{margin-top:0}.admbtns{margin-top:16px;display:flex;gap:8px;justify-content:center}.admbox button{font-size:15px;padding:10px 22px;background:var(--or);color:#fff}#pinrow{display:flex;gap:8px}#pin{flex:1;min-width:0;font:inherit;padding:10px;border-radius:12px;border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;text-align:center}.range{display:flex;gap:12px;justify-content:center;margin-top:18px}.range label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--yl);flex:1;max-width:200px}.range input{font-family:inherit;font-size:20px;font-weight:600;width:100%;padding:10px 12px;border-radius:12px;border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;text-align:center;letter-spacing:.1em;font-variant-numeric:tabular-nums}.range input:focus{outline:none;border-color:var(--or)}.btns{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap}
-button{font-family:inherit;font-weight:800;font-size:18px;border:0;border-radius:999px;padding:14px 34px;cursor:pointer;transition:transform .1s}
-button:active{transform:scale(.96)}
-#go{background:linear-gradient(135deg,var(--or),var(--yl));color:#1b2150;box-shadow:0 6px 20px rgba(255,106,0,.45)}
-#cp{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.4);font-size:15px;font-weight:600;padding:12px 22px}
-button:disabled{opacity:.5;cursor:default}
-.hist{width:100%;max-width:640px;margin-top:26px}
+.c0 .strip{color:var(--or)}.c1 .strip{color:var(--yl)}.c2 .strip{color:var(--pe)}.c3 .strip{color:var(--or)}.c4 .strip{color:var(--yl)}.c5 .strip{color:var(--gd)}
+.win.done{animation:pop .5s}@keyframes pop{50%{box-shadow:0 0 24px var(--yl);transform:scale(1.07)}}
+/* เรืองแสงจังหวะ pulse ~7 วินาที (1.4 วิ × 5 รอบ) */
+.machine.pulse{animation:mglow 1.4s ease-in-out 5}.machine.pulse .reels{animation:rglow 1.4s ease-in-out 5}.machine.pulse .strip div{animation:tglow 1.4s ease-in-out 5}
+@keyframes mglow{0%,100%{box-shadow:0 0 44px rgba(255,106,0,.25),inset 0 0 30px rgba(0,0,0,.35)}50%{box-shadow:0 0 90px rgba(255,210,63,.75),inset 0 0 40px rgba(255,170,0,.25)}}
+@keyframes rglow{0%,100%{filter:drop-shadow(0 0 2px rgba(255,210,63,.2))}50%{filter:drop-shadow(0 0 22px rgba(255,210,63,.95))}}
+@keyframes tglow{0%,100%{text-shadow:0 0 4px rgba(255,255,255,.1)}50%{text-shadow:0 0 18px currentColor,0 0 36px currentColor}}
+#go{display:block;margin:22px auto 0;font-weight:800;font-size:20px;padding:15px 44px;border-radius:999px;background:linear-gradient(135deg,var(--or),var(--yl));color:#1b2150;box-shadow:0 6px 22px rgba(255,106,0,.45);transition:transform .1s}
+#go:active:not(:disabled){transform:scale(.96)}#go:disabled{opacity:.55;cursor:default;box-shadow:none}
+.note{margin-top:14px;font-size:13px;opacity:.88;text-align:center;min-height:18px}
+.hist{width:100%;max-width:680px;margin-top:22px}
 .hist h2{font-size:14px;font-weight:600;color:var(--yl);margin:0 0 8px;letter-spacing:.08em}
-#list{display:flex;flex-wrap:wrap;gap:8px;min-height:34px}
-#list span{background:rgba(255,255,255,.1);border-radius:10px;padding:6px 12px;font-weight:600;letter-spacing:.12em;font-variant-numeric:tabular-nums}
-.empty{opacity:.5;font-size:13px}
-.win.done{animation:pop .5s}
-@keyframes pop{50%{box-shadow:0 0 24px var(--yl);transform:scale(1.06)}}
+#list{display:flex;flex-wrap:wrap;gap:8px}
+#list span{background:rgba(255,255,255,.1);border-radius:10px;padding:6px 12px;font-weight:600;letter-spacing:.1em;font-variant-numeric:tabular-nums}
+#list b{color:var(--yl);font-size:12px;margin-right:6px;letter-spacing:0}
+/* settings sheet */
+.ov{position:fixed;inset:0;z-index:60;background:rgba(5,8,30,.7);backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:560px;max-height:92vh;display:flex;flex-direction:column;background:var(--navy);border:2px solid var(--gd);border-radius:22px 22px 0 0;overflow:hidden}
+@media(min-width:640px){.ov{align-items:center}.sheet{border-radius:22px}}
+.sh{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 6px;font-weight:800;font-size:18px}
+.sh button{background:none;font-size:22px;padding:4px 8px}
+.tabs{display:flex;gap:6px;padding:8px 12px;overflow-x:auto;border-bottom:1px solid rgba(255,255,255,.12)}
+.tabs button{flex:none;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.1);font-size:14px;font-weight:600}
+.tabs button.on{background:var(--or)}
+.sb{padding:16px;overflow-y:auto;flex:1}
+.f{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.f label,.lbl{font-size:13px;font-weight:600;color:var(--yl)}
+.in{font:inherit;font-size:17px;font-weight:600;padding:10px 12px;border-radius:12px;border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;width:100%}
+.in:focus{outline:none;border-color:var(--or)}select.in option{color:#000}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sw{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:15px}
+input[type=checkbox]{accent-color:var(--or);width:22px;height:22px}input[type=range]{width:100%;accent-color:var(--or)}
+.lk{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin-bottom:10px}
+.hint{font-size:12px;opacity:.75;line-height:1.5;margin:0 0 12px}
+.sf{padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(255,255,255,.12)}
+.err{color:#ffb4a8;font-size:13px;min-height:0;margin-bottom:8px;line-height:1.5}
+.btnrow{display:flex;gap:10px}
+.pri,.sec{flex:1;padding:12px;border-radius:999px;font-weight:800;font-size:16px}
+.pri{background:linear-gradient(135deg,var(--or),var(--yl));color:#1b2150}
+.sec{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);font-weight:600}
 </style>
 </head>
 <body>
 <div class="bg" id="bg"></div>
-<div class="title">
-  <div class="tag">30<sup>th</sup> IT · 5<sup>th</sup> DGT · @SUT</div>
-  <h1>IT × DGT REUNION 2026</h1>
-  <div class="sub">30<sup>th</sup> Information Technology | 5<sup>th</sup> Digital Arts and Science<br>Suranaree University of Technology</div>
-  <div class="pill">สโมสรทหารบก ถ.วิภาวดี กรุงเทพฯ</div>
+<div class="bar">
+  <button class="ib" id="snd" aria-label="เปิด/ปิดเสียง">🔊</button>
+  <button class="ib" id="gear" aria-label="ตั้งค่า">⚙️</button>
 </div>
 
-<div class="machine">
-  <div class="reels" id="reels"></div>
-  <div id="adm" class="adm on"><div class="admbox"><b>ตั้งค่าช่วงเลขก่อนเริ่มสุ่ม</b><div id="pinrow" style="display:none"><input id="pin" type="password" inputmode="numeric" placeholder="รหัสผ่าน"><button id="pinok">เข้าสู่ระบบ</button></div><div id="setrow"><div class="range">
-    <label>เลขเริ่มต้น<input id="mn" type="number" inputmode="numeric" min="0" max="999999" value="0"></label>
-    <label>เลขสิ้นสุด<input id="mx" type="number" inputmode="numeric" min="0" max="999999" value="999999"></label>
-  </div><div class="admbtns"><button id="adrs">รีเซ็ตเลขที่ออกแล้ว</button><button id="adok">ตกลง</button></div></div></div></div>
-  <div class="btns">
+<main>
+  <header class="title">
+    <div class="tag">30<sup>th</sup> IT · 5<sup>th</sup> DGT · @SUT</div>
+    <h1>IT × DGT REUNION 2026</h1>
+    <div class="sub">30<sup>th</sup> Information Technology | 5<sup>th</sup> Digital Arts and Science<br>Suranaree University of Technology</div>
+    <div class="pill">สโมสรทหารบก ถ.วิภาวดี กรุงเทพฯ</div>
+  </header>
+  <section class="machine">
+    <div class="reels" id="reels"></div>
     <button id="go">🎰 สุ่มเลข</button>
-    <button id="cp">คัดลอก</button>
+  </section>
+  <div class="note" id="note"></div>
+  <section class="hist" id="histbox"><h2>ผลการสุ่ม</h2><div id="list"></div></section>
+</main>
+
+<div class="ov" id="ov" hidden>
+ <div class="sheet" role="dialog" aria-label="ตั้งค่า">
+  <div class="sh"><span>⚙️ ตั้งค่า</span><button id="xClose" aria-label="ปิด">✕</button></div>
+  <div class="tabs" id="tabs">
+    <button data-t="gen" class="on">ทั่วไป</button><button data-t="spin">การหมุน</button><button data-t="snd">เสียง</button><button data-t="disp">การแสดงผล</button><button data-t="adm">ผู้ดูแล</button>
   </div>
-</div>
-
-<div class="note" id="note"></div>
-
-<div class="hist">
-  <h2>ผลก่อนหน้า</h2>
-  <div id="list"><span class="empty" style="background:none;padding:0;letter-spacing:0">ยังไม่มีผลการสุ่ม</span></div>
+  <div class="sb">
+    <section id="t-gen">
+      <div class="f"><label for="fDig">จำนวนหลักของตัวเลข (1–8)</label><input class="in" id="fDig" type="number" inputmode="numeric" min="1" max="8"></div>
+      <div class="two">
+        <div class="f"><label for="fLo">เลขเริ่มต้น</label><input class="in" id="fLo" type="number" inputmode="numeric" min="0"></div>
+        <div class="f"><label for="fHi">เลขสิ้นสุด</label><input class="in" id="fHi" type="number" inputmode="numeric" min="0"></div>
+      </div>
+      <div class="f"><label for="fTot">จำนวนเลขที่ต้องการสุ่ม (ลำดับทั้งหมด, 0 = ไม่จำกัด)</label><input class="in" id="fTot" type="number" inputmode="numeric" min="0" max="9999"></div>
+      <p class="hint">ระบบไม่สุ่มเลขซ้ำ เลขที่ออกแล้วจะถูกจำไว้จนกว่าจะเริ่มรอบใหม่</p>
+      <button class="sec" id="bRound" style="width:100%">เริ่มรอบใหม่ (ล้างเลขที่ออกแล้ว)</button>
+    </section>
+    <section id="t-spin" hidden>
+      <div class="f"><label>ความเร็วในการหมุน <span id="oSpd"></span></label><input type="range" id="fSpd" min="0.5" max="2" step="0.1"></div>
+      <div class="f"><label>ระยะเวลาในการหมุน <span id="oDur"></span></label><input type="range" id="fDur" min="2" max="12" step="1"></div>
+      <div class="f"><label for="fAni">รูปแบบ Animation</label>
+        <select class="in" id="fAni"><option value="smooth">นุ่มนวล (ค่อย ๆ ช้าลง)</option><option value="bounce">เด้งเล็กน้อยตอนหยุด</option><option value="snap">เร็วแล้วเบรกหนัก</option></select></div>
+    </section>
+    <section id="t-snd" hidden>
+      <div class="sw"><span>เปิดเสียงเอฟเฟกต์</span><input type="checkbox" id="fSnd"></div>
+      <div class="f" style="margin-top:14px"><label>ระดับความดัง <span id="oVol"></span></label><input type="range" id="fVol" min="0" max="100" step="5"></div>
+    </section>
+    <section id="t-disp" hidden>
+      <div class="f"><label for="fSize">ขนาดตัวเลข</label><select class="in" id="fSize"><option value="s">เล็ก</option><option value="m">กลาง</option><option value="l">ใหญ่</option></select></div>
+      <div class="sw"><span>ลายตัวเลขพื้นหลัง</span><input type="checkbox" id="fBg"></div>
+      <div class="sw"><span>แสดงรายการผลการสุ่ม</span><input type="checkbox" id="fHist"></div>
+      <div class="sw"><span>แสดงจำนวนเลขคงเหลือ</span><input type="checkbox" id="fStat"></div>
+    </section>
+    <section id="t-adm" hidden>
+      <div id="gate">
+        <div class="f"><label for="gPin">รหัสผู้ดูแลระบบ</label><input class="in" id="gPin" type="password" inputmode="numeric" autocomplete="off"></div>
+        <div class="err" id="gErr"></div>
+        <button class="sec" id="gBtn" style="width:100%">เข้าสู่ระบบ</button>
+      </div>
+      <div id="adm" hidden>
+        <p class="hint">ล็อกเลขที่จะปรากฏในผลการสุ่ม 3 ลำดับแรก เปิด/ปิดแยกกันได้ ลำดับที่ไม่ได้เปิดล็อกจะสุ่มตามปกติ</p>
+        <div class="lk"><span class="lbl">ลำดับที่ 1</span><input class="in" id="k0" inputmode="numeric" autocomplete="off"><input type="checkbox" id="o0"></div>
+        <div class="lk"><span class="lbl">ลำดับที่ 2</span><input class="in" id="k1" inputmode="numeric" autocomplete="off"><input type="checkbox" id="o1"></div>
+        <div class="lk"><span class="lbl">ลำดับที่ 3</span><input class="in" id="k2" inputmode="numeric" autocomplete="off"><input type="checkbox" id="o2"></div>
+        <div class="f" style="margin-top:16px"><label for="nPin">เปลี่ยนรหัสผู้ดูแล (ตัวเลข 4–8 หลัก, เว้นว่าง = ไม่เปลี่ยน)</label><input class="in" id="nPin" type="password" inputmode="numeric" autocomplete="off"></div>
+      </div>
+    </section>
+  </div>
+  <div class="sf">
+    <div class="err" id="err"></div>
+    <div class="btnrow"><button class="sec" id="bDef">คืนค่าเริ่มต้น</button><button class="pri" id="bSave">บันทึก</button></div>
+  </div>
+ </div>
 </div>
 
 <script>
 (function(){
-  var N=6, H=1.2, reels=[], idx=[], cur="000000", busy=false;
-  var box=document.getElementById('reels');
-  for(var i=0;i<N;i++){
-    var w=document.createElement('div');w.className='win r'+i;
-    var s=document.createElement('div');s.className='strip';
-    var h='';for(var k=0;k<100;k++)h+='<div>'+(k%10)+'</div>';
-    s.innerHTML=h;w.appendChild(s);box.appendChild(w);
-    reels.push({w:w,s:s});idx.push(0);
+'use strict';
+var $=function(id){return document.getElementById(id)};
+
+/* ========== 1. Settings + Store ========== */
+var DEF={digits:6,lo:0,hi:999999,total:0,speed:1,dur:5,anim:'smooth',snd:true,vol:60,size:'m',bg:true,hist:true,stat:true,
+  locks:[{on:false,v:''},{on:false,v:''},{on:false,v:''}],pin:'300848'};
+var Store={
+  get:function(k,f){try{var v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}},
+  set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+function clone(o){return JSON.parse(JSON.stringify(o))}
+var legacy=Store.get('rng',null); // เวอร์ชันเดิมเก็บช่วงเลขไว้ที่นี่
+var S=Object.assign(clone(DEF),Store.get('slot.settings',null)||(legacy?{lo:+legacy.a||0,hi:+legacy.b||999999}:{}));
+S.locks=DEF.locks.map(function(d,i){return Object.assign({},d,(S.locks||[])[i])});
+var ST=Store.get('slot.state',null)||{used:Store.get('used',[]),hist:[],count:0};
+function pad(v,d){return String(v).padStart(d||S.digits,'0')}
+
+/* ========== 2. Sound (Web Audio) ========== */
+var Snd={ctx:null,master:null,last:0,
+  ok:function(){return S.snd&&S.vol>0&&this.ctx},
+  init:function(){
+    if(!this.ctx){var C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+      this.ctx=new C();this.master=this.ctx.createGain();this.master.connect(this.ctx.destination)}
+    this.apply();if(this.ctx.state==='suspended')this.ctx.resume();
+  },
+  apply:function(){if(this.master)this.master.gain.value=S.snd?Math.pow(S.vol/100,1.5):0},
+  osc:function(type,f0,f1,t,dur,peak,direct){
+    var c=this.ctx,o=c.createOscillator(),g=c.createGain();
+    o.type=type;o.frequency.setValueAtTime(f0,t);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t+dur);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g);g.connect(direct?c.destination:this.master);o.start(t);o.stop(t+dur+.03);
+  },
+  start:function(){if(!this.ok())return;var t=this.ctx.currentTime;this.osc('sawtooth',160,640,t,.3,.22);this.osc('square',80,50,t,.12,.2)},
+  NOTES:[523.25,587.33,659.25,783.99,880,1046.5,1174.66,1318.51], // C D E G A C D E ไล่โน้ตซ้าย→ขวา
+  note:function(i){if(!this.ok())return;var t=this.ctx.currentTime,f=this.NOTES[i%8];this.osc('sine',f,null,t,.9,.35);this.osc('sine',f*2,null,t,.5,.1)},
+  tick:function(v,i){ // v: 1 = หมุนเร็ว → 0 = ใกล้หยุด, i = รีลที่ (โน้ตสูงขึ้นทีละรีล)
+    if(!this.ok())return;var t=this.ctx.currentTime;this.lt=this.lt||[];if(t-(this.lt[i]||0)<.055)return;this.lt[i]=t;
+    this.osc('triangle',this.NOTES[i%8],null,t,.05,.1+.14*v)},
+  ding:function(){if(!this.ok())return;var t=this.ctx.currentTime,s=this;
+    [[1046.5,.5],[2093,.22],[3136,.1]].forEach(function(a){s.osc('sine',a[0],null,t,1.6,a[1])})},
+  preview:function(level){this.init();if(this.ctx&&level>0)this.osc('triangle',1200,null,this.ctx.currentTime,.06,.3*Math.pow(level/100,1.5),true)}
+};
+
+/* ========== 3. Reels (การแสดงผลรีล) ========== */
+var Reels={strips:[],pos:[],
+  build:function(){
+    var box=$('reels');box.style.setProperty('--n',S.digits);box.innerHTML='';this.strips=[];this.pos=[];
+    for(var i=0;i<S.digits;i++){
+      var w=document.createElement('div');w.className='win c'+(i%6);
+      var s=document.createElement('div');s.className='strip';
+      var h='';for(var k=0;k<11;k++)h+='<div>'+(k%10)+'</div>';
+      s.innerHTML=h;w.appendChild(s);box.appendChild(w);this.strips.push(s);this.pos.push(0);this.draw(i,0);
+    }
+  },
+  draw:function(i,p){var off=((p%10)+10)%10;this.strips[i].style.transform='translateY('+(-off*1.2)+'em)'},
+  show:function(digs){for(var i=0;i<digs.length;i++){this.pos[i]=digs[i];this.draw(i,digs[i])}},
+  flash:function(i){var w=this.strips[i].parentNode;w.classList.remove('done');void w.offsetWidth;w.classList.add('done')}
+};
+
+/* ========== 4. Number engine (สุ่ม + ไม่ซ้ำ + ล็อกเลข) ========== */
+var Num={
+  lockVal:function(L){
+    if(!L||!L.on||!/^\d+$/.test(L.v)||L.v.length>S.digits)return null;
+    var v=parseInt(L.v,10);return(v>=S.lo&&v<=S.hi)?v:null;
+  },
+  inRange:function(a){return a.filter(function(x){return x>=S.lo&&x<=S.hi})},
+  usedCount:function(){return this.inRange(ST.used).length},
+  blocked:function(){ // เลขที่ออกแล้ว + เลขที่ล็อกไว้ (กันไม่ให้สุ่มชนก่อนถึงลำดับ)
+    var set={},self=this;ST.used.forEach(function(x){set[x]=1});
+    S.locks.forEach(function(L){var v=self.lockVal(L);if(v!==null)set[v]=1});
+    return this.inRange(Object.keys(set).map(Number)).sort(function(a,b){return a-b});
+  },
+  available:function(){var r=ST.count+1;return(r<=3&&this.lockVal(S.locks[r-1])!==null)||(S.hi-S.lo+1-this.blocked().length>0)},
+  next:function(){
+    var rank=ST.count+1;
+    if(rank<=3){var lk=this.lockVal(S.locks[rank-1]);if(lk!==null)return lk}
+    var ex=this.blocked(),free=S.hi-S.lo+1-ex.length;if(free<=0)return null;
+    var a=new Uint32Array(1),lim=Math.floor(4294967296/free)*free;
+    do{crypto.getRandomValues(a)}while(a[0]>=lim);
+    var v=S.lo+a[0]%free;for(var i=0;i<ex.length;i++){if(ex[i]<=v)v++;else break}
+    return v;
   }
-  function rnd(dry){var mn=document.getElementById('mn'),mx=document.getElementById('mx'),lo=parseInt(mn.value,10),hi=parseInt(mx.value,10);if(isNaN(lo))lo=0;if(isNaN(hi))hi=999999;lo=Math.max(0,Math.min(999999,lo));hi=Math.max(0,Math.min(999999,hi));if(lo>hi){var q=lo;lo=hi;hi=q}mn.value=lo;mx.value=hi;if(dry){upd();return}var u=used.filter(function(x){return x>=lo&&x<=hi}).sort(function(x,y){return x-y}),free=hi-lo+1-u.length;if(free<=0){upd();return null}var a=new Uint32Array(1),lim=Math.floor(4294967296/free)*free;do{crypto.getRandomValues(a)}while(a[0]>=lim);var v=lo+a[0]%free;for(var i=0;i<u.length;i++){if(u[i]<=v)v++;else break}used.push(v);saveUsed();upd();return String(v).padStart(N,'0').split('').map(Number)}
-  function place(i,d){var s=reels[i].s;s.style.transition='none';s.style.transform='translateY('+(-d*H)+'em)';idx[i]=d}
-  for(var i=0;i<N;i++)place(i,0);
-  var go=document.getElementById('go'),cp=document.getElementById('cp'),list=document.getElementById('list');
-  var hist=[];
-  function spin(){
-    if(busy)return;busy=true;go.disabled=true;
-    var t=rnd();if(!t){busy=false;go.disabled=false;note.textContent='เลขในช่วงนี้ถูกสุ่มครบแล้ว — รีเซ็ตได้ที่หน้าตั้งค่า';return}var left=N;
-    t.forEach(function(d,i){
-      var s=reels[i].s,from=idx[i]%10,diff=(d-from+10)%10,steps=10*(1+i)+diff+(i?0:10);
-      var to=idx[i]+steps,dur=1.4+i*0.5;
-      void s.offsetWidth;
-      s.style.transition='transform '+dur+'s cubic-bezier(.12,.7,.15,1)';
-      s.style.transform='translateY('+(-to*H)+'em)';
-      setTimeout(function(){
-        place(i,d);
-        reels[i].w.classList.remove('done');void reels[i].w.offsetWidth;reels[i].w.classList.add('done');
-        if(--left===0){
-          cur=t.join('');busy=false;go.disabled=false;
-          hist.unshift(cur);hist=hist.slice(0,10);
-          list.innerHTML=hist.map(function(x){return '<span>'+x+'</span>'}).join('');
-        }
-      },dur*1000+60);
-    });
-  }
-  go.addEventListener('click',spin);
-  var bg=document.getElementById('bg'),SEQ=['3','0','✦\uFE0E','6','0','♥\uFE0E','1','5','3','0','2','6'];
-  function drawBg(){var cw=Math.max(110,Math.min(190,innerWidth/4)),ch=cw*1.05,cols=Math.ceil(innerWidth/cw)+2,rows=Math.ceil(innerHeight/ch)+2,h='',n=0;for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){var t=SEQ[(n*5+r*3)%SEQ.length];n++;h+='<span style="left:'+(c*cw-(r%2?cw/2:0))+'px;top:'+(r*ch-ch/3)+'px;font-size:'+(cw*1.15)+'px;width:'+cw+'px;height:'+ch+'px;line-height:'+ch+'px">'+t+'</span>'}bg.innerHTML=h}
-  drawBg();window.addEventListener('resize',drawBg);
-  var used=[],note=document.getElementById('note');
-  try{used=JSON.parse(localStorage.getItem('used')||'[]')}catch(e){}
-  function saveUsed(){try{localStorage.setItem('used',JSON.stringify(used))}catch(e){}}
-  function upd(){var lo=parseInt(document.getElementById('mn').value,10),hi=parseInt(document.getElementById('mx').value,10);if(isNaN(lo)||isNaN(hi))return;var n=used.filter(function(x){return x>=lo&&x<=hi}).length;note.textContent='เหลือ '+(hi-lo+1-n)+' เลขที่ยังไม่ถูกสุ่ม'}
-  document.getElementById('adrs').addEventListener('click',function(){used=[];saveUsed();upd();var b=this;b.textContent='รีเซ็ตแล้ว ✓';setTimeout(function(){b.textContent='รีเซ็ตเลขที่ออกแล้ว'},1500)});
-  var PIN='2026',adm=document.getElementById('adm'),pinrow=document.getElementById('pinrow'),setrow=document.getElementById('setrow'),pin=document.getElementById('pin'),amn=document.getElementById('mn'),amx=document.getElementById('mx');
-  try{var sv=JSON.parse(localStorage.getItem('rng')||'null');if(sv){amn.value=sv.a;amx.value=sv.b}}catch(e){}
-  upd();var taps=0,tt;
-  function closeAdm(){adm.classList.remove('on')}
-  document.querySelector('.tag').addEventListener('click',function(){taps++;clearTimeout(tt);tt=setTimeout(function(){taps=0},1500);if(taps>=5){taps=0;adm.classList.add('on')}});
-  document.getElementById('pinok').addEventListener('click',function(){if(pin.value===PIN){pinrow.style.display='none';setrow.style.display=''}else{pin.value='';pin.placeholder='รหัสผิด'}});
-  document.getElementById('adok').addEventListener('click',function(){rnd(true);try{localStorage.setItem('rng',JSON.stringify({a:amn.value,b:amx.value}))}catch(e){}closeAdm()});
-  
-  
-  cp.addEventListener('click',function(){
-    try{navigator.clipboard.writeText(cur).then(function(){cp.textContent='คัดลอกแล้ว ✓';setTimeout(function(){cp.textContent='คัดลอก'},1500)})}catch(e){}
+};
+
+/* ========== 5. Spin (animation + เสียงซิงก์กับตำแหน่งจริง) ========== */
+var EASE={
+  smooth:function(x){return 1-Math.pow(1-x,3)},
+  bounce:function(x){var c=1.4;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)},
+  snap:function(x){return 1-Math.pow(1-x,5)}
+};
+var busy=false,pulseT=null;
+function unpulse(){clearTimeout(pulseT);document.querySelector('.machine').classList.remove('pulse')}
+function pulse(){unpulse();var m=document.querySelector('.machine');void m.offsetWidth;m.classList.add('pulse');pulseT=setTimeout(unpulse,7000)}
+function finished(){return S.total>0&&ST.count>=S.total}
+function spin(){
+  if(busy||finished())return;
+  var v=Num.next();if(v===null){refresh();return}
+  busy=true;unpulse();refresh();Snd.init();Snd.start();
+  var N=S.digits,digs=pad(v).split('').map(Number),ease=EASE[S.anim]||EASE.smooth,t0=performance.now();
+  var plans=digs.map(function(d,i){
+    var dur=S.dur*(N>1?.55+.45*i/(N-1):1),from=Reels.pos[i]%10,base=(d-from+10)%10,revs=Math.max(2,Math.round(S.speed*dur*.9));
+    return{dur:dur,from:from,to:from+base+10*revs,last:from,fin:false};
   });
+  function frame(now){
+    var live=0;
+    plans.forEach(function(p,i){
+      var x=Math.min(1,(now-t0)/1000/p.dur),pos=p.from+(p.to-p.from)*ease(x);
+      Reels.draw(i,pos);var f=Math.floor(pos);
+      if(f>p.last){p.last=f;if(x<1)Snd.tick(1-x,i)}
+      if(x<1)live++;else if(!p.fin){p.fin=true;Snd.note(i);Reels.pos[i]=digs[i];Reels.draw(i,digs[i]);Reels.flash(i)}
+    });
+    if(live)requestAnimationFrame(frame);else finish(v);
+  }
+  requestAnimationFrame(frame);
+}
+function finish(v){
+  ST.count++;if(ST.used.indexOf(v)<0)ST.used.push(v);
+  ST.hist.push({r:ST.count,v:v,d:S.digits});if(ST.hist.length>500)ST.hist.shift();
+  Store.set('slot.state',ST);busy=false;Snd.ding();pulse();refresh();
+}
+
+/* ========== 6. UI refresh ========== */
+function refresh(){
+  var rank=ST.count+1,fin=finished(),av=Num.available();
+  $('go').disabled=busy||fin||!av;
+  $('go').textContent=fin?'ครบจำนวนแล้ว':(!av?'เลขหมดแล้ว':(busy?'กำลังสุ่ม…':'🎰 สุ่มเลข'));
+  $('gear').disabled=busy;
+  
+  var left=S.hi-S.lo+1-Num.usedCount(),msg='';
+  if(fin)msg='ครบ '+S.total+' เลขแล้ว — เริ่มรอบใหม่ได้ที่ ⚙️ ตั้งค่า';
+  else if(!av)msg='เลขในช่วงนี้ถูกสุ่มครบแล้ว — เริ่มรอบใหม่ได้ที่ ⚙️ ตั้งค่า';
+  else if(S.stat)msg='เหลือ '+left+' เลขที่ยังไม่ถูกสุ่ม';
+  $('note').textContent=msg;
+  $('snd').textContent=S.snd?'🔊':'🔇';
+  $('bg').hidden=!S.bg;$('histbox').hidden=!S.hist;
+  document.documentElement.style.setProperty('--sc',{s:.8,m:1,l:1.12}[S.size]||1);
+  $('list').innerHTML=ST.hist.slice(-30).reverse().map(function(h){return'<span><b>#'+h.r+'</b>'+pad(h.v,h.d)+'</span>'}).join('')||'<span style="background:none;padding:0;opacity:.5">ยังไม่มีผลการสุ่ม</span>';
+}
+function showLast(){var h=ST.hist[ST.hist.length-1];if(h&&h.d===S.digits)Reels.show(pad(h.v).split('').map(Number))}
+
+/* decorative background digits */
+var SEQ=['3','0','\u2726\uFE0E','6','0','\u2665\uFE0E','1','5','3','0','2','6'];
+function drawBg(){
+  var cw=Math.max(110,Math.min(190,innerWidth/4)),ch=cw*1.05,cols=Math.ceil(innerWidth/cw)+2,rows=Math.ceil(innerHeight/ch)+2,h='',n=0;
+  for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){
+    h+='<span style="left:'+(c*cw-(r%2?cw/2:0))+'px;top:'+(r*ch-ch/3)+'px;font-size:'+(cw*1.15)+'px;width:'+cw+'px;height:'+ch+'px;line-height:'+ch+'px">'+SEQ[(n*5+r*3)%SEQ.length]+'</span>';n++;
+  }
+  $('bg').innerHTML=h;
+}
+
+/* ========== 7. Settings panel ========== */
+var adm=false;
+function tab(t){
+  ['gen','spin','snd','disp','adm'].forEach(function(k){$('t-'+k).hidden=(k!==t)});
+  Array.prototype.forEach.call($('tabs').children,function(b){b.className=b.dataset.t===t?'on':''});
+}
+function gate(){$('gate').hidden=adm;$('adm').hidden=!adm;$('gErr').textContent='';$('gPin').value=''}
+function fill(){
+  $('fDig').value=S.digits;$('fLo').value=S.lo;$('fHi').value=S.hi;$('fTot').value=S.total;
+  $('fSpd').value=S.speed;$('oSpd').textContent=(+S.speed).toFixed(1)+'×';
+  $('fDur').value=S.dur;$('oDur').textContent=S.dur+' วินาที';$('fAni').value=S.anim;
+  $('fSnd').checked=S.snd;$('fVol').value=S.vol;$('oVol').textContent=S.vol+'%';
+  $('fSize').value=S.size;$('fBg').checked=S.bg;$('fHist').checked=S.hist;$('fStat').checked=S.stat;
+  S.locks.forEach(function(L,i){$('o'+i).checked=L.on;$('k'+i).value=L.v});
+  $('nPin').value='';$('err').innerHTML='';
+}
+function openSettings(){if(busy)return;fill();adm=false;gate();tab('gen');$('ov').hidden=false}
+function closeSettings(){$('ov').hidden=true}
+function save(){
+  var e=[],d=parseInt($('fDig').value,10),lo=parseInt($('fLo').value,10),hi=parseInt($('fHi').value,10),tot=parseInt($('fTot').value,10),max=0;
+  if(!(d>=1&&d<=8))e.push('จำนวนหลักต้องเป็นตัวเลข 1–8');
+  else{
+    max=Math.pow(10,d)-1;
+    if(!(lo>=0&&lo<=max))e.push('เลขเริ่มต้นต้องอยู่ระหว่าง 0–'+max);
+    if(!(hi>=0&&hi<=max))e.push('เลขสิ้นสุดต้องอยู่ระหว่าง 0–'+max);
+    if(lo>hi)e.push('เลขเริ่มต้นต้องไม่มากกว่าเลขสิ้นสุด');
+  }
+  if(!(tot>=0&&tot<=9999))e.push('จำนวนที่ต้องการสุ่มต้องเป็น 0–9999 (0 = ไม่จำกัด)');
+  var locks=[0,1,2].map(function(i){return{on:$('o'+i).checked,v:$('k'+i).value.trim()}}),seen={};
+  if(e.length===0)locks.forEach(function(L,i){
+    if(!L.on)return;var n=i+1;
+    if(!/^\d+$/.test(L.v))e.push('ล็อกลำดับที่ '+n+': กรอกเป็นตัวเลขเท่านั้น');
+    else if(L.v.length>d)e.push('ล็อกลำดับที่ '+n+': ยาวเกิน '+d+' หลัก');
+    else{var v=parseInt(L.v,10);
+      if(v<lo||v>hi)e.push('ล็อกลำดับที่ '+n+': ต้องอยู่ในช่วง '+lo+'–'+hi);
+      else if(seen[v])e.push('ล็อกลำดับที่ '+n+': เลขซ้ำกับลำดับอื่น');
+      seen[v]=1}
+  });
+  var np=$('nPin').value.trim();if(np&&!/^\d{4,8}$/.test(np))e.push('รหัสผู้ดูแลต้องเป็นตัวเลข 4–8 หลัก');
+  if(e.length){$('err').innerHTML=e.join('<br>');return}
+  var rebuild=d!==S.digits;
+  Object.assign(S,{digits:d,lo:lo,hi:hi,total:tot,speed:+$('fSpd').value,dur:+$('fDur').value,anim:$('fAni').value,
+    snd:$('fSnd').checked,vol:+$('fVol').value,size:$('fSize').value,bg:$('fBg').checked,hist:$('fHist').checked,stat:$('fStat').checked,locks:locks});
+  if(np)S.pin=np;
+  Store.set('slot.settings',S);Snd.apply();
+  if(rebuild){Reels.build();showLast()}
+  closeSettings();refresh();
+}
+function bind(){
+  $('go').onclick=spin;$('gear').onclick=openSettings;$('xClose').onclick=closeSettings;$('bSave').onclick=save;
+  $('ov').onclick=function(ev){if(ev.target===$('ov'))closeSettings()};
+  document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!$('ov').hidden)closeSettings()});
+  $('tabs').onclick=function(ev){var t=ev.target.dataset&&ev.target.dataset.t;if(t)tab(t)};
+  $('snd').onclick=function(){S.snd=!S.snd;Store.set('slot.settings',S);if(S.snd){Snd.init();Snd.preview(S.vol)}Snd.apply();refresh()};
+  $('fSpd').oninput=function(){$('oSpd').textContent=(+this.value).toFixed(1)+'×'};
+  $('fDur').oninput=function(){$('oDur').textContent=this.value+' วินาที'};
+  $('fVol').oninput=function(){$('oVol').textContent=this.value+'%';Snd.preview(+this.value)};
+  $('gBtn').onclick=function(){if($('gPin').value===S.pin){adm=true;gate()}else{$('gErr').textContent='รหัสไม่ถูกต้อง';$('gPin').value=''}};
+  $('bDef').onclick=function(){S=Object.assign(clone(DEF),{locks:S.locks,pin:S.pin});fill()}; // ไม่รวมล็อกเลข/รหัส; ต้องกดบันทึกเพื่อใช้
+  var armed=false,rb=$('bRound'),txt=rb.textContent;
+  rb.onclick=function(){
+    if(!armed){armed=true;rb.textContent='กดอีกครั้งเพื่อยืนยัน';setTimeout(function(){if(armed){armed=false;rb.textContent=txt}},3000);return}
+    armed=false;ST={used:[],hist:[],count:0};Store.set('slot.state',ST);Reels.show(pad(0).split('').map(Number));
+    rb.textContent='ล้างแล้ว ✓';setTimeout(function(){rb.textContent=txt},1500);refresh();
+  };
+  window.addEventListener('resize',drawBg);
+}
+
+/* ========== 8. Init: เข้าหน้าสุ่มทันที ========== */
+Reels.build();showLast();drawBg();bind();refresh();
 })();
 </script>
 </body>
